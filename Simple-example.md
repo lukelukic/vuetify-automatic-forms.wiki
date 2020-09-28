@@ -55,3 +55,16 @@ export default {
 The resulting component would look something like the following:
 
 ![RegisterForm](https://i.ibb.co/1GJxCYJ/image.png)
+
+When user clicks submit, form is **validated** and, if valid, POST request containing object obtained from user input is sent to **http://ourdomain.com/register**. Request should look something like this:
+
+POST http://ourdomain.com/register
+```json
+{
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "johndoe@gmail.com",
+    "password": "Pass123",
+    "username": "john_d"
+}
+```
