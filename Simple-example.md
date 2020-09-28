@@ -51,3 +51,7 @@ export default {
 }
 </script>
 ```
+
+The resulting component would look something like the following:
+
+![RegisterForm](https://i.ibb.co/1GJxCYJ/image.png)
