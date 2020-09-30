@@ -91,3 +91,27 @@ export default {
 **Resulting form:**
 
 ![edit](https://i.ibb.co/TbxzzKj/edit.png)
+
+
+#### useCancel
+Defaults to **true**. When set to false, cancel button will not be rendered. Cancel button is used to reset the form to it's initial state.
+
+### cancel
+**Object**, used to specify the design of cancel button.
+
+```js
+{
+    text : 'Cancel',
+    color: 'red'
+}
+```
+
+### submit
+**Object**, used to specify the design of submit button.
+
+```js
+{
+    text : 'Submit',
+    color: 'success'
+}
+```
