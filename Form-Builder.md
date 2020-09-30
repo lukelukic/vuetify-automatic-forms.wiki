@@ -63,26 +63,22 @@ export default {
     data() {
         return {
             formElements: [
-                {
-                    key: 'firstName',
-                    rules: 'required',
-                    cols: 6
-                },
-                {
-                    key: 'lastName',
-                    rules: 'required',
-                    cols: 6
-                },
-                {
-                    key: 'email'
-                }
+              {
+                key: 'firstName', rules: 'required', cols: 6
+              },
+              {
+                key: 'lastName', rules: 'required', cols: 6
+              },
+              {
+                key: 'email'
+              }
             ],
             user: {
                 firstName: 'John',
                 lastName: 'Doe',
                 email: 'jdoe@gmail.com'
             }
-        }   
+        }
     },
     methods: {
         submit: function(obj) {
