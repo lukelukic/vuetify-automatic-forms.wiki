@@ -25,3 +25,71 @@ methods: {
 ### formElements
 
 This is a required property based on which the form elements are going to be rendered. It is an object array where each object contains metadata for one form input element.
+
+There two aspects of form elements:
+1. State
+2. Behavior
+
+Form element **state** is used to define static attributes of an input element, such as key, component type, color, validation and more. To learn more about state attributes, navigate to this page.
+
+**Behavior**, on the other hand is a set of rules about how one input element change can affect other input fields in the same form. Such changes can be show/hide, enable/disable, datasource change and more. To learn more about state attribute, navigate to this page.
+
+### Optional Props
+
+There is a bunch of optional props to further define the look of the form.
+
+#### color
+Color attribute of each form element, if not defined, it will default to primary. This behavior can be overrode by setting the **color** property on a specific **formElement**.
+
+### incommingObject
+This property can be used to prefill the form with some predefined values. It's type must be **Object**. Object properties that match form element keys will be used to set the initial form values.
+
+Example:
+```js
+<template>
+  <v-row>
+      <v-col cols="4" offset="4">
+          <FormBuilder :formElements="formElements" :incommingObject="user" :handleSubmit="submit" />
+      </v-col>
+  </v-row>
+</template>
+
+<script>
+import { FormBuilder } from 'vuetify-automatic-forms';
+export default {
+    components : {
+        FormBuilder
+    },
+    data() {
+        return {
+            formElements: [
+                {
+                    key: 'firstName',
+                    rules: 'required',
+                    cols: 6
+                },
+                {
+                    key: 'lastName',
+                    rules: 'required',
+                    cols: 6
+                },
+                {
+                    key: 'email'
+                }
+            ],
+            user: {
+                firstName: 'John',
+                lastName: 'Doe',
+                email: 'jdoe@gmail.com'
+            }
+        }   
+    },
+    methods: {
+        submit: function(obj) {
+            console.log(obj)
+        }
+    }
+}
+</script>
+``` 
+
