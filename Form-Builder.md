@@ -115,3 +115,18 @@ Defaults to **true**. When set to false, cancel button will not be rendered. Can
     color: 'success'
 }
 ```
+
+### additionalValidation
+**Function**, used when simple validation rules are not enough and you have some inter-object dependent rules. It's called upon click on submit button, after simple rules defined on each form elements are valid. 
+
+Signature: function(formObject)
+
+Function should return **Object** containing validation errors you would like to be displayed to the user. Let's say there is an error with an email property, then, the response object should look like the following:
+```js
+function(formObject) {
+    return {
+        email: ["An actual email error."]
+    }
+}
+```
+
