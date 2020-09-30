@@ -32,3 +32,6 @@ Example:
 }
 ```
 This form object creation and rendering is accomplished using the _**key**_ property.
+
+#### color
+When used, it will override default color or color defined on form level. Affects only field it's defined for.
