@@ -41,7 +41,7 @@ There is a bunch of optional props to further define the look of the form.
 #### color
 Color attribute of each form element, if not defined, it will default to primary. This behavior can be overrode by setting the **color** property on a specific **formElement**.
 
-### incommingObject
+#### incommingObject
 This property can be used to prefill the form with some predefined values. It's type must be **Object**. Object properties that match form element keys will be used to set the initial form values.
 
 Example:
@@ -96,7 +96,7 @@ export default {
 #### useCancel
 Defaults to **true**. When set to false, cancel button will not be rendered. Cancel button is used to reset the form to it's initial state.
 
-### cancel
+#### cancel
 **Object**, used to specify the design of cancel button.
 
 ```js
@@ -116,7 +116,7 @@ Defaults to **true**. When set to false, cancel button will not be rendered. Can
 }
 ```
 
-### additionalValidation
+#### additionalValidation
 **Function**, used when simple validation rules are not enough and you have some inter-object dependent rules. It's called upon click on submit button, after simple rules defined on each form elements are valid. 
 
 Signature: function(formObject)
@@ -124,9 +124,12 @@ Signature: function(formObject)
 Function should return **Object** containing validation errors you would like to be displayed to the user. Let's say there is an error with an email property, then, the response object should look like the following:
 ```js
 function(formObject) {
-    return {
-        email: ["An actual email error."]
+    let errors = {}
+
+    if(formObject.password.indexOf(formObject.firstName) != -1) {
+        errors.password = ["First name should not be contained inside password."]
     }
+    return errors
 }
 ```
 
