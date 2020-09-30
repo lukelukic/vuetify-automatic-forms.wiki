@@ -132,4 +132,16 @@ function(formObject) {
     return errors
 }
 ```
-
+#### errors
+**Object**, used to set custom form errors. It's main purpose is to integrate API validation errors in form in order for user not to be able to distinguish server validation errors from client ones. It's format should be:
+```js
+{
+    key: ["Error 1", "Error 2"]
+}
+// For example, error for email and username properties should be referenced like this:
+{
+    email: ["Email must be unique."],
+    username: ["Username should contain at least 4 characters."]
+}
+```
+**_Make sure to use this.$set() instance method when changing errors prop in order for reactivity to take place._**
