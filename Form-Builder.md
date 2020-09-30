@@ -88,4 +88,6 @@ export default {
 }
 </script>
 ``` 
+**Resulting form:**
 
+![edit](https://i.ibb.co/TbxzzKj/edit.png)
