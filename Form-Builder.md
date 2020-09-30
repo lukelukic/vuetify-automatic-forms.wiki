@@ -102,7 +102,7 @@ Defaults to **true**. When set to false, cancel button will not be rendered. Can
 ```js
 {
     text : 'Cancel',
-    color: 'red'
+    color: 'orange'
 }
 ```
 
