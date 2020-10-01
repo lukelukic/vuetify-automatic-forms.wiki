@@ -34,4 +34,10 @@ Example:
 This form object creation and rendering is accomplished using the _**key**_ property.
 
 #### color
+Type: **String**.
 When used, it will override default color or color defined on form level. Affects only field it's defined for.
+
+#### hint
+Type: **String**
+Usage: Further explain the intention of an input field.
+
