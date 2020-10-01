@@ -33,11 +33,50 @@ Example:
 ```
 This form object creation and rendering is accomplished using the _**key**_ property.
 
+#### component
+**Type:** **String**
+
+Used to: Determine the actual component being used to represent form element. If not defined, defaults to **v-text-field**.
+
+Example: 
+```js
+{
+    key: 'jobDescription',
+    component: 'v-textarea'
+}
+```
+
 #### color
-Type: **String**.
-When used, it will override default color or color defined on form level. Affects only field it's defined for.
+**Type:** **String**
+
+Used to: Override the default color or color defined on form level. Affects only field it's defined for.
 
 #### hint
-Type: **String**
-Usage: Further explain the intention of an input field.
+**Type**: **String**
+
+**Used to:** Further explain the intention of an input field.
+
+#### label
+**Type**: **String**
+
+**Used to:** Define field level label. If not used, sentence cased value of **key** property will be used.
+
+#### rules
+**Type**: **String**
+
+**Used to:** Define field level validation. VeeValidate library is used to achieve validation.
+
+#### cols
+**Type**: **Number**
+
+**Used to:** Define field level width based on relative 12-column grid structure. 
+
+### v-text-field specific properties
+
+This section investigates properties specific to **v-text-field** component.
+
+#### type
+Used to further specialize text field. Available values are: 'password', 'number', 'text'
+
+
 
