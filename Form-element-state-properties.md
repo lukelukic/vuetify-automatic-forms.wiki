@@ -78,5 +78,76 @@ This section investigates properties specific to **v-text-field** component.
 #### type
 Used to further specialize text field. Available values are: 'password', 'number', 'text'
 
+#### prefix
 
+#### suffix
+
+#### readonly
+
+### v-select and v-autocomplete
+Both **v-select** and **v-autocomplete** work very similarly. In order to work, besides **key** property, they must have defined dataSource. 
+
+The dataSource property is highly configurable, but the general idea is that it can be either:
+1. Array of local objects
+2. Api call
+3. Function that does complex work and returns an array of objects
+
+1. Array of local objects
+This is the most basic usage. Just provide an array of objects containing **text** and **value** properties and you're good to go.
+Example:
+
+```js
+{
+    key : 'v-autocomplete',
+    dataSource: [
+        { text: 'John Doe', value: 1 }, { text: 'Jane Doe', value: 2 } 
+    ]
+}
+```
+It will result in a dropdown containing two objects.
+
+2. Api call
+
+Most of the time, our dropdowns are going to be populated with an array of values from some API endpoint. To populate your dropdown from an API as a datasource, dataSource property must be **object** containing the following properties:
+
+* **endpoint** (required) - an actual API endpoint
+* **textProperty** (optional, default: **name**) - property of an API returned object which is going to be displayed to the end user
+* **valueProperty** (optional, default: **id**) - property of an API returned object which is going to serve as a value holder
+* **method** (optional, default: **GET**) - AJAX request method
+
+```js
+{
+    key : 'v-autocomplete',
+    dataSource: {
+        endpoint: "https://jsonplaceholder.typicode.com/posts",
+        textProperty: "title",
+        valueProperty: "id"
+    },
+}
+```
+
+3. Function
+Sometimes, there is a somewhat complex way of defining a datasource. It can be a mix of several API endpoints or some complex data extraction. In order to support that scenario, there is a third option for a dataSource - a **function**. In order to work, provided function must return an array of objects, each containing **text** and **value** properties.
+
+```js
+{
+    key : 'v-autocomplete',
+    dataSource: function() {
+        let items = []
+        $.ajax({
+            async: false,
+            url: "https://jsonplaceholder.typicode.com/posts",
+            success: function(data) {
+                items = data.map(x => {
+                    return {
+                       text: x.title,
+                       value: x.id
+                    }
+                })
+            }
+       })
+       return items
+    }
+}
+```
 
