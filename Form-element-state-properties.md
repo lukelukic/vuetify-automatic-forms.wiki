@@ -127,6 +127,7 @@ Most of the time, our dropdowns are going to be populated with an array of value
 ```
 
 3. Function
+
 Sometimes, there is a somewhat complex way of defining a datasource. It can be a mix of several API endpoints or some complex data extraction. In order to support that scenario, there is a third option for a dataSource - a **function**. In order to work, provided function must return an array of objects, each containing **text** and **value** properties.
 
 ```js
