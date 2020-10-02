@@ -91,7 +91,7 @@ The dataSource property is highly configurable, but the general idea is that it 
 1. Array of local objects
 2. Api call
 3. Function that does complex work and returns an array of objects
-
+---
 1. Array of local objects
 This is the most basic usage. Just provide an array of objects containing **text** and **value** properties and you're good to go.
 Example:
