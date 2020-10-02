@@ -94,6 +94,7 @@ The dataSource property is highly configurable, but the general idea is that it 
 
 Detailed explanation:
 1. Array of local objects
+
 This is the most basic usage. Just provide an array of objects containing **text** and **value** properties and you're good to go.
 Example:
 
