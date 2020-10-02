@@ -98,7 +98,8 @@ Example:
 
 ```js
 {
-    key : 'v-autocomplete',
+    key : 'users',
+    component: 'v-autocomplete',
     dataSource: [
         { text: 'John Doe', value: 1 }, { text: 'Jane Doe', value: 2 } 
     ]
@@ -117,7 +118,8 @@ Most of the time, our dropdowns are going to be populated with an array of value
 
 ```js
 {
-    key : 'v-autocomplete',
+    key : 'posts',
+    component: 'v-autocomplete',
     dataSource: {
         endpoint: "https://jsonplaceholder.typicode.com/posts",
         textProperty: "title",
@@ -132,7 +134,8 @@ Sometimes, there is a somewhat complex way of defining a datasource. It can be a
 
 ```js
 {
-    key : 'v-autocomplete',
+    key : 'posts',
+    component: 'v-autocomplete',
     dataSource: function() {
         let items = []
         $.ajax({
