@@ -36,4 +36,6 @@ Body: {
 } 
 ```
 
+If request succeeds or fails, there are the default messages displayed in the bottom right part of the page.
+
 
