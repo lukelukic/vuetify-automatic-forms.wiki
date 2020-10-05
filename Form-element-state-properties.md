@@ -111,6 +111,8 @@ Most of the time, our dropdowns are going to be populated with an array of value
 * **textProperty** (optional, default: **name**) - property of an API returned object which is going to be displayed to the end user
 * **valueProperty** (optional, default: **id**) - property of an API returned object which is going to serve as a value holder
 * **method** (optional, default: **GET**) - AJAX request method
+* **dataProperty** (String, optional) - property of an API returned object holding the data that is going to be displayed on UI. If not used, it is expected that the root level response object holds the response data. 
+* **dataFn** (Function, optional) - function that will be called upon successfull AJAX request to further process the data
 
 ```js
 {
