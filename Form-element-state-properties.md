@@ -129,16 +129,23 @@ Example 1:
 Example 2:
 ```js
 {
-    key: 'categoryId',
-    component: 'v-autocomplete',
     dataSource: {
         endpoint: "http://localhost:5000/api/categories",
         dataFn: function(data) {
             return data.data.items
         }
-    },
-    cols: 4
-},
+    }
+}
+```
+```
+Example 3:
+```js
+{
+    dataSource: {
+        endpoint: "http://localhost:5000/api/categories",
+        dataProperty: "data.items"
+    }
+}
 ```
 
 3. Function
