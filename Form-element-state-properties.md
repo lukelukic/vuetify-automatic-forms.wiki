@@ -71,18 +71,12 @@ Used to: Override the default color or color defined on form level. Affects only
 
 **Used to:** Define field level width based on relative 12-column grid structure. 
 
-### v-text-field specific properties
+#### offset
 
-This section investigates properties specific to **v-text-field** component.
+#### cols
+**Type**: **Number**
 
-#### type
-Used to further specialize text field. Available values are: 'password', 'number', 'text'
-
-#### prefix
-
-#### suffix
-
-#### readonly
+**Used to:** Define field level offset based on relative 12-column grid structure. 
 
 ### v-select and v-autocomplete
 Both **v-select** and **v-autocomplete** work very similarly. In order to work, besides **key** property, they must have defined dataSource. 
