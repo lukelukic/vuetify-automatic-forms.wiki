@@ -38,4 +38,16 @@ Body: {
 
 If request succeeds or fails, there are the default messages displayed in the bottom right part of the page.
 
+### Optional props
 
+#### successFn
+
+**Type** : **Function**, accepts 1 argument, data server returned in the HTTP Body
+
+Executed upon successful request. Used to override default request execution success processing. When used, default success message will not be displayed.
+
+#### errorFn
+
+**Type** : **Function**, accepts 1 argument, axios http response instance
+
+Executed upon unsuccessful request. Used to override default request execution error processing. When used, default error message will not be displayed. 
