@@ -114,6 +114,7 @@ Most of the time, our dropdowns are going to be populated with an array of value
 * **dataProperty** (String, optional) - property of an API returned object holding the data that is going to be displayed on UI. If not used, it is expected that the root level response object holds the response data. 
 * **dataFn** (Function, optional) - function that will be called upon successfull AJAX request to further process the data
 
+Example 1:
 ```js
 {
     key : 'posts',
@@ -124,6 +125,20 @@ Most of the time, our dropdowns are going to be populated with an array of value
         valueProperty: "id"
     },
 }
+```
+Example 2:
+```js
+{
+    key: 'categoryId',
+    component: 'v-autocomplete',
+    dataSource: {
+        endpoint: "http://localhost:5000/api/categories",
+        dataFn: function(data) {
+            return data.data.items
+        }
+    },
+    cols: 4
+},
 ```
 
 3. Function
