@@ -51,3 +51,22 @@ Executed upon successful request. Used to override default request execution suc
 **Type** : **Function**, accepts 1 argument, axios http response instance
 
 Executed upon unsuccessful request. Used to override default request execution error processing. When used, default error message will not be displayed. 
+
+#### extractErrrorsFn
+
+**Type** : **Function**, accepts 1 argument, axios http response data
+
+Executed upon unsuccessful request. Used to adapt unsuccessful response data to appropriate validation error array in order to trigger client side validation.
+
+**This function MUST return an object of the following format:**
+```js
+function(responseData) {
+   // in a real world scenario, you would gather errors based on the responseData object
+   return [
+       { propertyName: 'price', error: 'Only non negative numbers.' }, 
+       { propertyName: 'categoryId', error: 'Provided category doesnt exist.' }
+   ]
+}
+```
+CrudForm will call your function and associate form elements with errors you have provided in your error function.
+
