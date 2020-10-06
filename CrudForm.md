@@ -59,6 +59,7 @@ Executed upon unsuccessful request. Used to override default request execution e
 Executed upon unsuccessful request. Used to adapt unsuccessful response data to appropriate validation error array in order to trigger client side validation.
 
 **This function MUST return an object of the following format:**
+CrudForm will call your function and associate form elements with errors you have provided in your error function.
 ```js
 function(responseData) {
    // in a real world scenario, you would gather errors based on the responseData object
@@ -68,5 +69,10 @@ function(responseData) {
    ]
 }
 ```
-CrudForm will call your function and associate form elements with errors you have provided in your error function.
 
+#### type
+**Type**: **String**, default value "insert". Accepted values are either "insert" or "update". 
+
+When type "insert" and method prop is not used, a POST HTTP request will be executed.
+
+When type "update", form will require prop "updateObject" to prefill itself with. On form submission, put request will be dispatched.
