@@ -1,6 +1,6 @@
-## CrudForm 
+## ApiForm
 
-Crud form is a component built on top of FormBuilder to support inserts/updates via an API endpoint.
+ApiForm is a component built on top of FormBuilder to support inserts/updates via an API endpoint.
 
 In order to compose your insert/update form, there are several required and bunch of optional props.
 
@@ -12,7 +12,7 @@ In order to compose your insert/update form, there are several required and bunc
 Example:
 ```js
 <template>
-    <CrudForm :formElements="formElements" endpoint="http://ourdomain.com/somepath"/>
+    <ApiForm :formElements="formElements" endpoint="http://ourdomain.com/somepath"/>
 </template>
 <script>
 import { CrudForm } from 'automatic-form-builder'
