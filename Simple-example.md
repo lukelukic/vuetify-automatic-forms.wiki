@@ -8,16 +8,16 @@ Register.vue
 <template>
   <v-row>
       <v-col cols="4" offset="4">
-          <CrudForm :formElements="formElements" type="insert" endpoint="http://ourdomain.com/register"/>
+          <ApiForm :formElements="formElements" type="insert" endpoint="http://ourdomain.com/register"/>
       </v-col>
   </v-row>
 </template>
 
 <script>
-import { CrudForm } from 'vuetify-automatic-forms';
+import { ApiForm } from 'vuetify-automatic-forms';
 export default {
     components : {
-        CrudForm
+        ApiForm
     },
     data() {
         return {
