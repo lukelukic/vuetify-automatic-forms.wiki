@@ -15,7 +15,7 @@ Example:
     <ApiForm :formElements="formElements" endpoint="http://ourdomain.com/somepath"/>
 </template>
 <script>
-import { CrudForm } from 'automatic-form-builder'
+import { ApiForm } from 'automatic-form-builder'
 
 data() {
     return {
@@ -59,7 +59,7 @@ Executed upon unsuccessful request. Used to override default request execution e
 Executed upon unsuccessful request. Used to adapt unsuccessful response data to appropriate validation error array in order to trigger client side validation.
 
 **This function MUST return an object of the following format:**
-CrudForm will call your function and associate form elements with errors you have provided in your error function.
+ApiForm will call your function and associate form elements with errors you have provided in your error function.
 ```js
 function(responseData) {
    // in a real world scenario, you would gather errors based on the responseData object
