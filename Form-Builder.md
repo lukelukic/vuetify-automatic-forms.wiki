@@ -2,6 +2,32 @@
 
 Form builder is the core component used to handle forms. It is highly customizable and its intended to be used as a starting point for building more specialized forms with an actual behavior. Bearing that in mind, Form Builder can be taught of as an abstract component that should further be specialized.
 
+## Form submission
+
+To obtain user input from form, you should listen to a **_formSubmit_** event. It will call the function you provide and inject the resulting form object. It should look something like this:
+
+```js
+```js
+<template>
+  <v-row>
+      <v-col cols="4" offset="4">
+          <FormBuilder ... @formSubmit="handleSubmit"/>
+      </v-col>
+  </v-row>
+</template>
+
+<script>
+export default {
+    methods {
+        handleSubmit(formObject) {
+            console.log(formObject) //there is an actual form data user has entered
+        }
+    }
+}
+</script>
+``` 
+```
+
 ## Props
 
 There is a bunch of props that can be used to configure the form based on your needs. Only one of them is required, and those that are not have default values.
