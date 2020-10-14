@@ -4,35 +4,42 @@ Form builder is the core component used to handle forms. It is highly customizab
 
 ## Props
 
-There is a bunch of props that can be used to configure the form based on your needs. Only two of them are required and those that are not have default values.
-
-### handleSubmit
-
-This required property should be a function that accepts one parameter. It is a function **_form builder_** is going to call when submit button is pressed. Function input parameter is an object created from user's input. 
-Example: 
-
-```js
-...
-<FormBuilder :handleSubmit="submit" :formElements="elements">
-...
-methods: {
-    submit: function(formObject) {
-        console.log(formObject)
-    }
-}
-```
+There is a bunch of props that can be used to configure the form based on your needs. Only one of them is required, and those that are not have default values.
 
 ### formElements
 
-This is a required property based on which the form elements are going to be rendered. It is an object array where each object contains metadata for one form input element.
+This is the only required property based on which the form elements are going to be rendered. It is an object array where each object contains metadata for _**one**_ form input element.
 
-There two aspects of form elements:
-1. State
-2. Behavior
+```js
+<template>
+  <v-row>
+      <v-col cols="4" offset="4">
+          <FormBuilder :formElements="formElements" />
+      </v-col>
+  </v-row>
+</template>
 
-Form element **state** is used to define static attributes of an input element, such as key, component type, color, validation and more. To learn more about state attributes, navigate to this page.
+<script>
+export default {
+    data() {
+        return {
+            formElements: [
+              {
+                key: 'firstName', rules: 'required', cols: 6
+              },
+              {
+                key: 'lastName', rules: 'required', cols: 6
+              },
+              {
+                key: 'email'
+              }
+            ]
+        }
+    }
+}
+</script>
+``` 
 
-**Behavior**, on the other hand is a set of rules about how one input element change can affect other input fields in the same form. Such changes can be show/hide, enable/disable, datasource change and more. To learn more about state attribute, navigate to this page.
 
 ### Optional Props
 
@@ -49,17 +56,13 @@ Example:
 <template>
   <v-row>
       <v-col cols="4" offset="4">
-          <FormBuilder :formElements="formElements" :incommingObject="user" :handleSubmit="submit" />
+          <FormBuilder :formElements="formElements" :incommingObject="user" @handleSubmit="submit" />
       </v-col>
   </v-row>
 </template>
 
 <script>
-import { FormBuilder } from 'vuetify-automatic-forms';
 export default {
-    components : {
-        FormBuilder
-    },
     data() {
         return {
             formElements: [
@@ -144,4 +147,15 @@ function(formObject) {
     username: ["Username should contain at least 4 characters."]
 }
 ```
-**_Make sure to use this.$set() instance method when changing errors prop in order for reactivity to take place._**
+
+#### clearableInputs
+**Boolean**, used if used each input element is going to have additional "X" button for clearing the input.
+```js
+ <FormBuilder
+        :formElements="formElements"
+        :incommingObject="user"
+        @formSubmit="submit"
+        :clearableInputs="true"
+      />
+```
+![](https://i.ibb.co/hdkyWTH/image.png)
