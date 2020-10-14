@@ -149,7 +149,7 @@ function(formObject) {
 ```
 
 #### clearableInputs
-**Boolean**, used if used each input element is going to have additional "X" button for clearing the input.
+**Boolean** - default **false**, used if used each input element is going to have additional "X" button for clearing the input.
 ```js
  <FormBuilder
         :formElements="formElements"
@@ -159,3 +159,9 @@ function(formObject) {
       />
 ```
 ![](https://i.ibb.co/hdkyWTH/image.png)
+
+#### dense
+**Boolean** - default **true**, makes all form elements dense.
+
+#### submitOnEnter
+**Boolean** - default **true**, when set to true, allows for form submission on enter.
